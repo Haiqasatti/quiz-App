@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ==================== Header Section ==================== -->
+    <header id="app-header">
+        <h1 id="app-title">QuizMaster</h1>
+        <p id="app-subtitle">Challenge yourself and improve your knowledge.</p>
+    </header>
+
+    <!-- ==================== Main Content ==================== -->
+    <main>
+
+        <!-- ==================== Welcome Screen ==================== -->
+        <section id="welcome-screen">
+            <h2 id="welcome-heading">Welcome to QuizMaster</h2>
+            <p id="welcome-description">
+                Test your knowledge with fun and challenging questions. Track your score, beat the clock, and see how well you perform!
+            </p>
+
+            <!-- Info Cards -->
+            <div id="info-cards-container">
+
+                <!-- Total Questions Card -->
+                <div class="info-card" id="total-questions-card">
+                    <h3 class="info-card-title">Total Questions</h3>
+                    <p class="info-card-value" id="total-questions-value">10</p>
+                </div>
+
+                <!-- Time per Question Card -->
+                <div class="info-card" id="time-per-question-card">
+                    <h3 class="info-card-title">Time per Question</h3>
+                    <p class="info-card-value" id="time-per-question-value">30s</p>
+                </div>
+
+                <!-- Passing Score Card -->
+                <div class="info-card" id="passing-score-card">
+                    <h3 class="info-card-title">Passing Score</h3>
+                    <p class="info-card-value" id="passing-score-value">60%</p>
+                </div>
+
+                <!-- Difficulty Level Card -->
+                <div class="info-card" id="difficulty-level-card">
+                    <h3 class="info-card-title">Difficulty Level</h3>
+                    <p class="info-card-value" id="difficulty-level-value">Medium</p>
+                </div>
+
+            </div>
+
+            <!-- Start Quiz Button -->
+            <button id="start-quiz-btn" type="button">Start Quiz</button>
+        </section>
+
+        <!-- ==================== Quiz Screen (hidden initially) ==================== -->
+        <section id="quiz-screen" hidden>
+
+            <!-- Quiz Header: counter, category, difficulty, timer -->
+            <div id="quiz-header">
+                <span id="question-counter">Question 1 of 10</span>
+                <span id="category-name">General Knowledge</span>
+                <span id="difficulty-badge">Medium</span>
+                <span id="timer">00:30</span>
+            </div>
+
+            <!-- Progress Bar -->
+            <progress id="progress-bar" value="0" max="100"></progress>
+
+            <!-- Question Area -->
+            <div id="question-area">
+                <h2 id="question-text">This is a placeholder question text?</h2>
+            </div>
+
+            <!-- Answer Options -->
+            <div id="answer-buttons">
+                <button class="answer-btn" id="btn-0" type="button">Option A</button>
+                <button class="answer-btn" id="btn-1" type="button">Option B</button>
+                <button class="answer-btn" id="btn-2" type="button">Option C</button>
+                <button class="answer-btn" id="btn-3" type="button">Option D</button>
+            </div>
+
+            <!-- Quiz Controls -->
+            <div id="quiz-controls">
+                <button id="previous-btn" type="button" disabled>Previous</button>
+                <button id="next-btn" type="button">Next</button>
+                <button id="finish-btn" type="button" hidden>Finish Quiz</button>
+            </div>
+
+            <!-- Live Score Panel -->
+            <div id="live-score-panel">
+
+                <!-- Current Score Card -->
+                <div class="score-card" id="current-score-card">
+                    <h3 class="score-card-title">Current Score</h3>
+                    <p class="score-card-value" id="current-score">0</p>
+                </div>
+
+                <!-- Correct Answers Card -->
+                <div class="score-card" id="correct-count-card">
+                    <h3 class="score-card-title">Correct Answers</h3>
+                    <p class="score-card-value" id="correct-count">0</p>
+                </div>
+
+                <!-- Wrong Answers Card -->
+                <div class="score-card" id="wrong-count-card">
+                    <h3 class="score-card-title">Wrong Answers</h3>
+                    <p class="score-card-value" id="wrong-count">0</p>
+                </div>
+
+                <!-- Remaining Questions Card -->
+                <div class="score-card" id="remaining-questions-card">
+                    <h3 class="score-card-title">Remaining Questions</h3>
+                    <p class="score-card-value" id="remaining-questions">10</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================== Result Screen (hidden initially) ==================== -->
+        <section id="result-screen" hidden>
+
+            <h2 id="result-heading">Quiz Completed!</h2>
+
+            <!-- Performance Message -->
+            <p id="performance-message">Great job! Keep practicing to improve further.</p>
+
+            <!-- Result Summary Cards -->
+            <div id="result-summary-container">
+
+                <!-- Final Score -->
+                <div class="result-card" id="final-score-card">
+                    <h3 class="result-card-title">Final Score</h3>
+                    <p class="result-card-value" id="final-score">0</p>
+                </div>
+
+                <!-- Percentage -->
+                <div class="result-card" id="percentage-score-card">
+                    <h3 class="result-card-title">Percentage</h3>
+                    <p class="result-card-value" id="percentage-score">0%</p>
+                </div>
+
+                <!-- Correct Answers -->
+                <div class="result-card" id="correct-count-final-card">
+                    <h3 class="result-card-title">Correct Answers</h3>
+                    <p class="result-card-value" id="correct-count-final">0</p>
+                </div>
+
+                <!-- Wrong Answers -->
+                <div class="result-card" id="wrong-count-final-card">
+                    <h3 class="result-card-title">Wrong Answers</h3>
+                    <p class="result-card-value" id="wrong-count-final">0</p>
+                </div>
+
+                <!-- Total Questions -->
+                <div class="result-card" id="total-questions-final-card">
+                    <h3 class="result-card-title">Total Questions</h3>
+                    <p class="result-card-value" id="total-questions-final">10</p>
+                </div>
+
+                <!-- Highest Score -->
+                <div class="result-card" id="highest-score-card">
+                    <h3 class="result-card-title">Highest Score</h3>
+                    <p class="result-card-value" id="highest-score">0</p>
+                </div>
+
+            </div>
+
+            <!-- Restart Quiz Button -->
+            <button id="restart-btn" type="button">Restart Quiz</button>
+
+            <!-- ==================== Answer Review Section ==================== -->
+            <!-- JavaScript will populate this container with each question's review -->
+            <div id="review-container"></div>
+
+        </section>
+
+        <!-- ==================== Loading Screen (hidden initially) ==================== -->
+        <section id="loading-indicator" hidden>
+            <p id="loading-text">Loading Quiz...</p>
+        </section>
+
+        <!-- ==================== Notifications ==================== -->
+        <div id="notifications">
+
+            <!-- Success Message -->
+            <div id="success-message" hidden></div>
+
+            <!-- Error Message -->
+            <div id="error-message" hidden></div>
+
+        </div>
+
+    </main>
+
+    <!-- ==================== Footer Section ==================== -->
+    <footer id="app-footer">
+        <p id="footer-text">Every question is a step toward learning.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
